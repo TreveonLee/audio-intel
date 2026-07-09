@@ -1,0 +1,43 @@
+# Virtual envs (host-specific; never ship into the image)
+.venv/
+venv/
+env/
+
+# Secrets — provided at runtime via compose environment, never baked in
+.env
+*.env.local
+
+# Python caches / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Version control
+.git/
+.gitignore
+
+# Benchmark outputs and local data
+benchmarks/results/
+data/
+
+# Tests (not needed in the runtime image)
+tests/
+
+# Local model / torch caches if present in tree
+.cache/
+*.wav
+*.mp3
+*.flac
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docs that don't affect runtime
+*.md
+!README.md

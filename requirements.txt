@@ -1,0 +1,62 @@
+# Core ML / ASR
+faster-whisper==1.1.1
+ctranslate2==4.8.0
+# Anchor huggingface-hub (native-proven) so the resolver doesn't backtrack through
+# ~70 versions chasing the hf-hub/typer constraint interplay pulled in by the newer
+# 1.21.x line. 1.20.1 matches the working native env.
+huggingface-hub==1.20.1
+
+# Speaker Diarization (4.x matches the tested runtime; diarizer.py handles the 4.x API)
+# pyannote.audio 4.x reads audio via torchcodec (NOT torchaudio.AudioMetaData, which
+# was removed in torchaudio 2.11). Pin torchcodec to the native-proven build so the
+# decode path is reproducible and the container never silently falls back to a
+# torchaudio-based pyannote (3.x) that breaks on torchaudio>=2.11.
+pyannote.audio==4.0.5
+pyannote.core>=6.0.1
+torchcodec==0.14.0
+
+# Voice Activity Detection
+silero-vad==6.2.1
+
+# API framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+websockets==13.1
+python-multipart==0.0.12
+
+# Audio processing
+# numpy>=2 is REQUIRED by pyannote.audio 4.0.5 -> pyannote-core 6.0.1 (numpy>=2.0).
+# These versions match the proven native env; older pins (numpy 1.26, librosa 0.10,
+# scipy 1.13) hard-cap numpy<2 and make pyannote.audio 4.0.5 unresolvable.
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.4.6
+# scipy 1.18.0 (native, py3.13) requires Python>=3.12; container is py3.11 -> use the
+# newest py3.11 wheel that still supports numpy 2.x.
+scipy==1.17.1
+pydub==0.25.1
+
+# LLM extraction (structured output, local via Ollama)
+ollama==0.3.3
+
+# Benchmarking
+jiwer==3.0.4
+datasets==5.0.0
+
+# Utilities
+pydantic==2.9.2
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+structlog==24.4.0
+rich==13.9.4
+httpx==0.27.2
+aiofiles==24.1.0
+tqdm==4.67.1
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+
+# Dev
+black==24.10.0
+ruff==0.7.1

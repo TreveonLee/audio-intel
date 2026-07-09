@@ -1,0 +1,6 @@
+# Space-only extra dep. The Space's root requirements.txt should be the
+# project's requirements.txt PLUS this line (see space/README.md deploy steps),
+# with `--extra-index-url https://download.pytorch.org/whl/cpu` at the top for
+# CPU-only torch. Do not duplicate the torch/pyannote pins here — reuse the
+# project's finalized versions so the Space matches the tested Docker build.
+gradio>=5.0

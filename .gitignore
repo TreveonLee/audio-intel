@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Environment
+.env
+*.env.local
+
+# Private operating notes (personal ventures, IDs — never publish)
+RULEBOOK.md
+CLAUDE.md
+
+# Personal learning notes (kept local, not for the public repo)
+docs/PROJECT_WALKTHROUGH.md
+docs/COMPLETE_PROJECT_LOG.md
+
+# Models (large binary files — download via scripts/download_models.py)
+models/weights/
+*.bin
+*.pt
+*.onnx
+
+# Benchmark results (commit only summary, not full sample logs)
+benchmarks/results/
+
+# Audio files (never commit user audio)
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

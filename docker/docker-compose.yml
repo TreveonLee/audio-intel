@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        WHISPER_MODEL: base
+    ports:
+      - "8000:8000"
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL:-base}
+      - WHISPER_DEVICE=${WHISPER_DEVICE:-cpu}
+      - WHISPER_COMPUTE_TYPE=${WHISPER_COMPUTE_TYPE:-int8}
+      - HF_TOKEN=${HF_TOKEN:-}
+      # Ollama runs on the host; the container must reach it via host.docker.internal.
+      # Hardcoded (not interpolated) so the host .env's localhost value can't leak in.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - EXTRACTION_MODEL=${EXTRACTION_MODEL:-llama3.1}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Mount for persistent model cache
+      - model_cache:/root/.cache
+    restart: unless-stopped
+    healthcheck:
+      # python is always present in the image; curl is not (python:3.11-slim)
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  model_cache:
